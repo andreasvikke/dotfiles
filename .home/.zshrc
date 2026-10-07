@@ -50,5 +50,6 @@ export PATH="$PATH:${KREW_ROOT:-$HOME/.krew}/bin"
 export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"     # 1password ssh agent
 export EDITOR=/usr/bin/nvim                            # default editor
 export KUBECONFIG=./.kube/config                       # default kube config to current folder
+export TALOSCONFIG=./talos/config                      # default talos config to current folder
 eval "$(direnv hook zsh)"                              # direnv hook
 eval "$(starship init zsh)"

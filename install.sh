@@ -59,9 +59,11 @@ if [ "$install" ]; then
   ./install-zsh.sh
 
   echo "Setting up default ufw"
-  sudo ufw enable
+  # Apply the policy before enabling UFW. --force keeps the installer
+  # non-interactive while preserving any existing rules.
   sudo ufw default deny incoming
   sudo ufw default allow outgoing
+  sudo ufw --force enable
 
   echo "Installation Complete!"
 fi
