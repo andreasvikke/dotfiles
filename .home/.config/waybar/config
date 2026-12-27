@@ -1,0 +1,163 @@
+{
+    "layer": "top",
+    "position": "top",
+    "reload_style_on_change": true,
+    "modules-left": [
+        "custom/keybinds",
+        "custom/notification",
+        "clock",
+        "custom/pacman"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "temperature",
+        "custom/endpoint",
+        "pulseaudio",
+        "bluetooth",
+        "network",
+        "tray",
+        "battery",
+        "custom/scale"
+    ],
+    "custom/scale": {
+        "exec": "~/.config/waybar/scripts/scale.sh",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 8,
+        "on-click": "~/.config/waybar/scripts/scale.sh --menu",
+        "tooltip": true
+    },
+    "custom/keybinds": {
+        "format": "󰌌",
+        "tooltip": "Search Hyprland keybinds",
+        "on-click": "~/.config/hypr/scripts/keybindings.sh"
+    },
+    "sni-tray": {
+        "excluded": [
+            "blueman-applet"
+        ]
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate"
+    },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "",
+        "on-click": "~/.config/waybar/scripts/notification-center.sh",
+        "escape": true
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M} ",
+        "interval": 1,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "format": {
+                "today": "<span color='#fAfBfC'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "shift_down",
+            "on-click": "shift_up"
+        }
+    },
+    "bluetooth": {
+        "format-on": "󰂯",
+        "format-off": "BT-off",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂯",
+        "format-connected-battery": "{device_battery_percentage}% 󰂯",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\n{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\n{device_address}\n{device_battery_percentage}%",
+        "on-click": "blueman-manager",
+        "on-click-right": "blueman-manager"
+    },
+    "network": {
+        "format-wifi": "󰤨  {essid}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format-wifi": "{essid}\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "nm-connection-editor",
+        "on-click-right": "kitty nmtui"
+    },
+    "battery": {
+        "interval": 30,
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 20
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰂄",
+        "format-plugged": "{capacity}% 󰂄 ",
+        "format-alt": "{time} {icon}",
+        "format-icons": [
+            "󰁻",
+            "󰁼",
+            "󰁾",
+            "󰂀",
+            "󰂂",
+            "󰁹"
+        ]
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 {volume}%",
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ],
+            "headphone": "󰋋",
+            "headset": "󰋋"
+        },
+        "tooltip-format": "Device: {desc}",
+        "on-click": "~/.config/waybar/scripts/volume-control.sh --menu",
+        "on-click-middle": "~/.config/waybar/scripts/volume-control.sh --mute",
+        "on-scroll-up": "~/.config/waybar/scripts/volume-control.sh --decrease",
+        "on-scroll-down": "~/.config/waybar/scripts/volume-control.sh --increase",
+        "min-length": 6,
+        "max-length": 6
+    },
+    "custom/pacman": {
+        "format": "󰅢  {}",
+        "interval": 30,
+        "exec": "checkupdates | wc -l",
+        "exec-if": "exit 0",
+        "on-click": "kitty sh -c 'yay -Syu; echo Done - Press enter to exit; read'; pkill -SIGRTMIN+8 waybar",
+        "signal": 8,
+        "tooltip": false
+    },
+    "custom/expand": {
+        "format": "",
+        "tooltip": false
+    },
+    "custom/endpoint": {
+        "format": "|",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": " {usage}%",
+        "tooltip": true,
+        "on-click": "kitty -e htop --sort-key PERCENT_CPU"
+    },
+    "memory": {
+        "format": " {percentage}%",
+        "on-click": "kitty -e htop --sort-key PERCENT_MEM"
+    },
+    "temperature": {
+        "format": " {temperatureC}°C",
+        "critical-threshold": 80,
+        "on-click": "kitty -e htop --sort-key PERCENT_CPU"
+    }
+}

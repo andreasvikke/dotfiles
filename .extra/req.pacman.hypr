@@ -21,3 +21,6 @@ pavucontrol
 pipewire
 wireplumber
 polkit
+jq
+pacman-contrib
+htop
