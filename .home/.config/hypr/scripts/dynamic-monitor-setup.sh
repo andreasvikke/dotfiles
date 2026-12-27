@@ -1,32 +1,30 @@
-#!/bin/bash
-
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
 mode="${1:-auto}"
+case "$mode" in
+    auto|mirror) ;;
+    *) echo "Usage: $0 [auto|mirror]" >&2; exit 2 ;;
+esac
 
-readarray -t monitors < <(hyprctl monitors | grep "Monitor" | awk '{print $2}')
-[ ${#monitors[@]} -eq 0 ] && exit
+# Include mirrored outputs, which are absent from the active-monitor list.
+monitors=$(hyprctl monitors all -j)
+mapfile -t outputs < <(jq -r '.[] | select(.disabled != true) | .name' <<<"$monitors")
+((${#outputs[@]})) || exit 0
 
-internal=${monitors[0]}
-external=${monitors[1]:-}
+# Prefer the laptop panel, then the focused display, then a stable name order.
+primary=$(jq -r '
+    [.[] | select(.disabled != true)] |
+    (map(select(.name | test("^(eDP|LVDS|DSI)-"))) | sort_by(.name) | first) //
+    (map(select(.focused)) | first) // (sort_by(.name) | first) | .name
+' <<<"$monitors")
 
-if [ "$mode" = "mirror" ]; then
-    if [ -n "$external" ]; then
-        hyprctl keyword monitor "$internal,preferred,0x0,1"
-        hyprctl keyword monitor "$external,preferred,0x0,1,mirror,$internal"
-    fi
-else
-    # auto (extended)
-    if [ -n "$external" ]; then
-        # Get width of external
-        width=$(hyprctl monitors -j | jq -r ".[] | select(.name==\"$external\") | .width")
-        width=${width:-1920}
-
-        hyprctl keyword monitor "$external,preferred,0x0,1"
-        hyprctl keyword monitor "$internal,preferred,${width}x0,1,auto"
-
-        hyprctl dispatch moveworkspacetomonitor 1 "$external"
+for output in "${outputs[@]}"; do
+    # Keep the current scale instead of undoing adjustments from the bar.
+    scale=$(jq -r --arg name "$output" '.[] | select(.name == $name) | .scale // "auto"' <<<"$monitors")
+    if [[ "$mode" == mirror && "$output" != "$primary" ]]; then
+        hyprctl keyword monitor "$output,preferred,auto,$scale,mirror,$primary"
     else
-        hyprctl keyword monitor "$internal,preferred,0x0,1"
+        hyprctl keyword monitor "$output,preferred,auto,$scale"
     fi
-fi
+done
