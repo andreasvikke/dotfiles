@@ -22,9 +22,11 @@ primary=$(jq -r '
 for output in "${outputs[@]}"; do
     # Keep the current scale instead of undoing adjustments from the bar.
     scale=$(jq -r --arg name "$output" '.[] | select(.name == $name) | .scale // "auto"' <<<"$monitors")
+    output_lua=$(jq -Rn --arg name "$output" '$name')
+    primary_lua=$(jq -Rn --arg name "$primary" '$name')
     if [[ "$mode" == mirror && "$output" != "$primary" ]]; then
-        hyprctl keyword monitor "$output,preferred,auto,$scale,mirror,$primary"
+        hyprctl eval "hl.monitor({output=$output_lua,mode=\"preferred\",position=\"auto\",scale=$scale,mirror=$primary_lua})"
     else
-        hyprctl keyword monitor "$output,preferred,auto,$scale"
+        hyprctl eval "hl.monitor({output=$output_lua,mode=\"preferred\",position=\"auto\",scale=$scale,mirror=\"\"})"
     fi
 done

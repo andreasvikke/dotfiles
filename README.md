@@ -65,3 +65,22 @@ Oh My Zsh plugin aliases and Zsh history are not automatically imported.
 For an existing installation, install `fish` with your package manager, copy
 `.home/.config/fish/` to `~/.config/fish/`, and apply the Kitty `shell fish` setting.
 Run `chsh -s /usr/bin/fish` to change your login shell, then log out and back in.
+
+## Hyprland 0.57+
+
+The entry point is `~/.config/hypr/hyprland.lua`. Modules under `hypr/lua/`
+configure settings, monitors, animations, rules, shortcuts, startup, and theme colors.
+Hypridle, Hyprlock, and Hyprpaper still use their own `.conf` formats.
+Matugen generates `hypr/lua/colors.lua`.
+
+Alt+arrows focuses windows; Alt+Super+arrows swaps windows (the old Alt+Alt
+shortcut conflicted with focus). Super+D extends displays and Super+M mirrors.
+XF86ScreenSaver locks the session. XF86Calculator opens GNOME Calculator;
+XF86Tools opens network settings. Ctrl+Alt+number moves all current-workspace
+windows to that workspace. Alt+Ctrl+K shows the live shortcut list.
+
+Validate before deployment:
+
+```bash
+Hyprland --verify-config -c "$PWD/.home/.config/hypr/hyprland.lua"
+```

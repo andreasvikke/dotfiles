@@ -4,8 +4,8 @@ arguments = ["img", "--transition-type", "center"]
 set = true
 
 [templates.hyprland]
-input_path = '~/.config/matugen/templates/hyprland.conf'
-output_path = '~/.config/hypr/colors.conf'
+input_path = '~/.config/matugen/templates/hyprland.lua'
+output_path = '~/.config/hypr/lua/colors.lua'
 post_hook = 'hyprctl reload'
 
 [templates.kitty]

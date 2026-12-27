@@ -24,3 +24,7 @@ polkit
 jq
 pacman-contrib
 htop
+grim
+libnotify
+playerctl
+gnome-calculator

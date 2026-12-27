@@ -64,6 +64,11 @@ if [ "$install" ]; then
   echo "Installation Complete!"
 fi
 
+# Validate the compositor config before copying dotfiles.
+if [ "$hyprland" ]; then
+  Hyprland --verify-config -c "$PWD/.home/.config/hypr/hyprland.lua"
+fi
+
 # Setup dotfiles
 cp -TR ./.home ~/
 

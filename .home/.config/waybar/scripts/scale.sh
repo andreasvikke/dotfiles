@@ -10,7 +10,8 @@ if [[ "${1:-}" == "--menu" ]]; then
     choice=$(seq 80 5 200 | sed 's/$/%/' | rofi -dmenu -i -p "Scale (${scale_percent}%): ")
     [[ "$choice" =~ ^([0-9]+)%$ ]] || exit 0
     new_scale=$(awk -v percent="${BASH_REMATCH[1]}" 'BEGIN { printf "%.2f", percent / 100 }')
-    hyprctl keyword monitor "$output_name,preferred,auto,$new_scale"
+    output_lua=$(jq -Rn --arg name "$output_name" '$name')
+    hyprctl eval "hl.monitor({output=$output_lua,mode=\"preferred\",position=\"auto\",scale=$new_scale})"
     exit 0
 fi
 
