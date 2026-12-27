@@ -36,7 +36,7 @@ ufw
 vim
 wget
 yay
-zsh
+fish
 zstd
 yubikey-manager
 ccid

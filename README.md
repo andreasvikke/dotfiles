@@ -3,7 +3,7 @@
 This repository contains configuration files and scripts to set up a development environment on Linux systems, specifically tailored for Manjaro distribution. It includes dotfiles, package requirements, and installation scripts for various tools and applications.
 
 ## Features
-- **Dotfiles**: Configuration files for tools like `zsh`, `git`, `kitty`, `starship`, and `btop`.
+- **Dotfiles**: Configuration files for tools like `fish`, `git`, `kitty`, `starship`, and `btop`.
 - **Package Management**: Lists of required packages for Manjaro, including GUI and CLI tools.
 - **Automation**: Scripts to automate the installation of packages, repositories, and configurations.
 - **GNOME Customization**: Scripts to install GNOME extensions and set up keybindings if needed.
@@ -25,7 +25,7 @@ This repository contains configuration files and scripts to set up a development
 
 ## Repository Structure
 - `.home/`: Contains dotfiles and configuration files for various tools.
-  - `.zshrc`: ZSH configuration with plugins and aliases.
+  - `.config/fish/`: Fish configuration, aliases, completions, and helper functions.
   - `.gitconfig`: Git configuration with aliases and signing setup.
   - `.config/`: Configuration files for `btop`, `kitty`, and `starship`.
 - `.extra/`: Lists of required packages for different distributions and package managers.
@@ -36,14 +36,13 @@ This repository contains configuration files and scripts to set up a development
   - `req.pacman.gui`: GUI packages for Manjaro.
   - `req.pacman.hypr`: Packages for Manjaro to setup hyprland.
 - `install.sh`: Main installation script for setting up the environment.
-- `install-zsh.sh`: Script to configure ZSH with plugins.
 
 ## Key Scripts
-- **`install.sh`**: Automates the installation of packages, GUI tools, and GNOME extensions. It also sets up ZSH and firewall rules.
-- **`install-zsh.sh`**: Installs Oh My Zsh and plugins like `zaw` and `zsh-syntax-highlighting`.
+- **`install.sh`**: Automates the installation of packages, GUI tools, and GNOME extensions. It also sets up Fish and firewall rules.
+- **Fish**: The CLI installer installs Fish and selects it as the login shell after copying the dotfiles.
 
 ## Customizations
-- **ZSH**: Includes aliases, keybindings, and plugins for enhanced shell experience.
+- **Fish**: Includes aliases, keybindings, completions, and built-in syntax highlighting.
 - **Git**: Configured with aliases, signing keys, and credential storage.
 - **Kitty**: Customized terminal with the Nord theme.
 - **Starship**: Configured prompt with a custom format and color palette.
@@ -51,3 +50,18 @@ This repository contains configuration files and scripts to set up a development
 ## Notes
 - The scripts are designed to be idempotent, meaning they can be run multiple times without causing issues.
 - Some scripts require `sudo` privileges to install system-wide packages and configurations.
+
+## Fish shell
+
+Fish uses the existing Starship prompt configuration and includes syntax highlighting
+and searchable history (Ctrl+R). Ctrl+B searches local Git branches using fzf and
+switches to the selected branch. Existing aliases and the `swiss` helper are ported.
+The helper still starts Zsh inside the netshoot container.
+
+Put additional Fish configuration in `~/.extrarc.fish`. Convert any personal
+`~/.extrarc` settings to Fish syntax; Fish does not source the old file.
+Oh My Zsh plugin aliases and Zsh history are not automatically imported.
+
+For an existing installation, install `fish` with your package manager, copy
+`.home/.config/fish/` to `~/.config/fish/`, and apply the Kitty `shell fish` setting.
+Run `chsh -s /usr/bin/fish` to change your login shell, then log out and back in.

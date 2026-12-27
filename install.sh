@@ -54,10 +54,6 @@ fi
 
 # Non distro specific
 if [ "$install" ]; then
-  # Install ZSH
-  echo "Installing zsh"
-  ./install-zsh.sh
-
   echo "Setting up default ufw"
   # Apply the policy before enabling UFW. --force keeps the installer
   # non-interactive while preserving any existing rules.
@@ -74,7 +70,20 @@ cp -TR ./.home ~/
 # Remove 1password agent from services if disabled
 if [ "$onepassword" ]; then
   sed -i '/^\[gpg "ssh"\]$/,+1d' ~/.gitconfig
-  sed -i '/^export SSH_AUTH_SOCK/d' ~/.zshrc
+  sed -i '/^set -gx SSH_AUTH_SOCK/d' ~/.config/fish/config.fish
+fi
+
+# Select Fish only after its configuration has been installed.
+if [ "$install" ]; then
+  fish_path=$(command -v fish)
+  if ! grep -Fxq "$fish_path" /etc/shells; then
+    echo "Fish is not listed in /etc/shells: $fish_path" >&2
+    exit 1
+  fi
+  current_shell=$(getent passwd "$(id -un)" | cut -d: -f7)
+  if [ "$current_shell" != "$fish_path" ]; then
+    chsh -s "$fish_path"
+  fi
 fi
 
 echo "Install Script Complete!"
